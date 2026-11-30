@@ -44,7 +44,7 @@ export const settingsSchema = z.object({
   // SEO
   seoTitle: text(70),
   seoDescription: text(170),
-  seoKeywords: text(200),
+  seoKeywords: text(500),
   seoImage: text(500),
 
   // Shipping & returns
@@ -104,7 +104,8 @@ export const settingsDefaults: Settings = {
   seoTitle: "Berry’s — Made for little adventures",
   seoDescription:
     "Thoughtfully chosen clothing for everyday adventures. Discover comfortable co-ords, playful essentials and little favourites at Berry’s.",
-  seoKeywords: "kids clothing, co-ord sets, kids dresses, pyjamas, children's wear India",
+  seoKeywords:
+    "berrys, berry stores, berrystores.in, berrys clothing, kids clothing india, children wear online, kids co-ord sets, boys clothing, girls dresses, kids pyjamas, comfortable kids clothes, toddler wear online, organic kids wear India",
   seoImage: "",
   shippingFee: Number(process.env.NEXT_PUBLIC_SHIPPING_FEE || 0),
   freeShippingAbove: Number(process.env.NEXT_PUBLIC_FREE_SHIPPING_ABOVE || 0),
