@@ -934,8 +934,9 @@ export async function clearActivityAction() {
     if (!canManageAdmins(staff)) return { error: "Only the store owner can clear the activity log." };
     const n = await team.clearActivity();
     // The clear itself is the first entry of the new log.
-    await logActivity(actorName(staff), "Cleared activity log", "", `${n} entries removed`);
-    return done(`Activity log cleared (${n} entries).`);
+    const entries = `${n} ${n === 1 ? "entry" : "entries"}`;
+    await logActivity(actorName(staff), "Cleared activity log", "", `${entries} removed`);
+    return done(`Activity log cleared (${entries}).`);
   });
 }
 

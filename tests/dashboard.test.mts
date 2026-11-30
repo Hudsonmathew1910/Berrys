@@ -816,7 +816,6 @@ console.log("Refunds: part, full, requests");
 console.log("Team & requests");
 const team = await import("../lib/admin/team.ts");
 const [ownerRow] = await q(sql`select id from staff_members where email='owner@berrys.test'`);
-let staffId = "";
 await test("add staff: email lower-cased, Default access, new-order emails on; duplicate refused", async () => {
   const s = await team.addStaff(
     "Staff@Gmail.com",
@@ -826,7 +825,6 @@ await test("add staff: email lower-cased, Default access, new-order emails on; d
   assert.equal(s.email, "staff@gmail.com");
   assert.equal(s.accessMode, "default");
   assert.equal(s.notifyOrders, true);
-  staffId = s.id;
   await assert.rejects(
     team.addStaff(
       "staff@gmail.com",

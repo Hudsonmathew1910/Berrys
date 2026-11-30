@@ -14,11 +14,13 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
     <div className="dash-page">
       <div className="dash-heading">
         <h1>Activity log</h1>
-        <span className="muted">{res.total} entries</span>
+        <span className="muted">
+          {res.total} {res.total === 1 ? "entry" : "entries"}
+        </span>
         {res.total > 0 && canManageAdmins(staff) && (
           <ActionForm
             action={clearActivityAction}
-            confirm={`Clear all ${res.total} entries of the activity log? This can’t be undone.`}
+            confirm={`Clear the activity log (${res.total} ${res.total === 1 ? "entry" : "entries"})? This can’t be undone.`}
             inline
           >
             <button className="text-link danger">Clear activity log</button>

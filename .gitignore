@@ -5,7 +5,7 @@
 # Keep authored Yarn tooling if the project adopts Yarn.
 /.yarn/*
 !/.yarn/patches/
-!/.yarn/plugins/
+!/.yarn/plugins/    
 !/.yarn/releases/
 !/.yarn/versions/
 
@@ -28,6 +28,7 @@ yarn-error.log*
 .env*
 .vercel
 *.pem
+*.crt
 
 
 # Workspace scaffolding and publication archives
