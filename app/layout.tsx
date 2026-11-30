@@ -69,7 +69,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     logo: logoUrl,
     image: logoUrl,
     description: s.seoDescription,
-    email: s.storeOwnerEmail || undefined,
+    email: s.supportEmail || undefined,
   };
 
   return (
