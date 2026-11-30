@@ -51,8 +51,35 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // Reading the request makes every page render per request, so Next.js can
   // stamp its scripts with the CSP nonce set in proxy.ts.
   await headers();
+  const s = await getSettings();
+  const siteUrl = (
+    process.env.SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL &&
+      `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
+    "https://berrystores.in"
+  ).replace(/\/$/, "");
+
+  const logoUrl = `${siteUrl}${s.seoImage || "/images/berrys-logo-full.webp"}`;
+
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "OnlineStore",
+    name: s.siteName || "Berry's",
+    url: siteUrl,
+    logo: logoUrl,
+    image: logoUrl,
+    description: s.seoDescription,
+    email: s.storeOwnerEmail || undefined,
+  };
+
   return (
     <html lang="en" className={`${sans.variable} ${display.variable}`}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );
