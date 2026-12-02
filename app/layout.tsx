@@ -27,7 +27,11 @@ export async function generateMetadata(): Promise<Metadata> {
       .map((k) => k.trim())
       .filter(Boolean),
     applicationName: s.siteName,
-    icons: { icon: "/favicon.png", apple: "/apple-touch-icon.png" },
+    icons: {
+      icon: [{ url: "/favicon.png", type: "image/png", sizes: "192x192" }],
+      shortcut: "/favicon.png",
+      apple: [{ url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
+    },
     openGraph: {
       title: s.seoTitle || s.siteName,
       description: s.seoDescription,
