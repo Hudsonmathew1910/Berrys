@@ -156,6 +156,20 @@ export function SiteHeader({
           </button>
         </form>
         <nav className="header-actions" aria-label="Your account">
+          <Link className="shop-header-action" href={viewer ? "/account#favourites" : "/favourites"}>
+            <span className="action-symbol">
+              <Heart size={20} />
+              {likes.length > 0 && <span className="mini-count">{likes.length}</span>}
+            </span>
+            <span className="action-label">Favourites</span>
+          </Link>
+          <Link className="shop-header-action" href="/cart">
+            <span className="action-symbol">
+              <ShoppingBag size={20} />
+              {bagCount > 0 && <span className="mini-count">{bagCount}</span>}
+            </span>
+            <span className="action-label">Bag</span>
+          </Link>
           {dashboardHref && (
             <a className="header-dashboard-link" href={dashboardHref} title="Staff Dashboard">
               <span className="action-symbol">
@@ -176,20 +190,6 @@ export function SiteHeader({
               <HeaderLoginMenu emailSignIn={emailSignIn} />
             </Suspense>
           )}
-          <Link className="shop-header-action" href={viewer ? "/account#favourites" : "/favourites"}>
-            <span className="action-symbol">
-              <Heart size={20} />
-              {likes.length > 0 && <span className="mini-count">{likes.length}</span>}
-            </span>
-            <span className="action-label">Favourites</span>
-          </Link>
-          <Link className="shop-header-action" href="/cart">
-            <span className="action-symbol">
-              <ShoppingBag size={20} />
-              {bagCount > 0 && <span className="mini-count">{bagCount}</span>}
-            </span>
-            <span className="action-label">Bag</span>
-          </Link>
         </nav>
       </header>
       <nav className={"site-nav" + (menuOpen ? " open" : "")} aria-label="Shop collections">

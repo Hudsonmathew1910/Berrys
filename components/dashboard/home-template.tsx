@@ -151,9 +151,9 @@ export function HomeTemplate({ fixed, initial }: { fixed: Fixed; initial: Templa
         </span>
         <nav className="header-actions" aria-label="Account (template)">
           {[
-            [User, "Sign in"],
             [Heart, "Favourites"],
             [ShoppingBag, "Bag"],
+            [User, "Sign in"],
           ].map(([Icon, label]) => {
             const I = Icon as typeof User;
             return (
