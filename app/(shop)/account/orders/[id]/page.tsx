@@ -21,7 +21,7 @@ export const metadata: Metadata = { title: "Order details — Berry’s", robots
 export const dynamic = "force-dynamic";
 
 const fmt = (d: Date | null) =>
-  d ? d.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "";
+  d ? d.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) : "";
 
 export default async function OrderDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const id = decodeURIComponent((await params).id);
@@ -176,7 +176,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
               { label: "Processing", on: done || !failed, at: null },
               failed
                 ? { label: "Couldn’t complete", on: true, at: null, bad: true }
-                : { label: "Refunded", on: done, at: r.processedAt },
+                : { label: "Refund processed", on: done, at: r.processedAt },
             ];
             return (
               <div key={r.id} className={"refund-track" + (failed ? " failed" : done ? " done" : "")}>
@@ -205,10 +205,10 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
                 </ol>
                 <p className="muted">
                   {done
-                    ? "The money has been sent to your original payment method."
+                    ? "The refund has been processed and sent to your original payment method. Depending on your bank, it can take up to 5–7 working days to appear in your account."
                     : failed
                       ? "This refund didn’t go through. Our team has been alerted and will send it again or contact you."
-                      : "On its way to your original payment method — usually 5–7 working days. We’ll email you when it arrives."}
+                      : "On its way to your original payment method — usually 5–7 working days. We’ll email you once it’s processed."}
                   {r.razorpayRefundId && <> Reference: {r.razorpayRefundId}</>}
                 </p>
               </div>
@@ -258,7 +258,10 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
               />
             </>
           ) : (
-            (refunds.length > 0 || order.status === "shipped") && <p className="muted">{blocker}</p>
+            (order.status === "shipped" ||
+              (refunds.length > 0 && order.status !== "refunded" && !order.refundId)) && (
+              <p className="muted">{blocker}</p>
+            )
           )}
         </section>
       )}

@@ -131,7 +131,7 @@ export function RefundRequestCard({
         (payout ? (
           <p className={"refund-paid" + (payout.state === "initiated" ? " initiated" : "")}>
             {payout.state === "processed"
-              ? `Refunded ${money(payout.amount)} · reached the customer ${fmt(payout.processedAt ?? payout.at)}`
+              ? `Refund processed (${money(payout.amount)}) · sent to customer’s bank ${fmt(payout.processedAt ?? payout.at)}`
               : `Refund of ${money(payout.amount)} initiated ${fmt(payout.at)} — on its way (usually 5–7 working days)`}
             {payout.refundId && <> · {payout.refundId}</>}
           </p>

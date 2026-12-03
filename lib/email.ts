@@ -628,11 +628,11 @@ export async function sendRefundProgress(razorpayRefundId: string, opts: { skipI
   const copy = {
     initiated: {
       title: "Your refund is on its way",
-      text: `we’ve sent <b>${money(r.amount)}</b> for order <b>${order.id}</b> back to your original payment method. It usually reaches you in 5–7 working days — we’ll email you again when it arrives.`,
+      text: `we’ve sent <b>${money(r.amount)}</b> for order <b>${order.id}</b> back to your original payment method. It usually takes 5–7 working days — we’ll email you again once it’s processed.`,
     },
     processed: {
       title: "Your refund has been processed",
-      text: `<b>${money(r.amount)}</b> for order <b>${order.id}</b> has been refunded to your original payment method. Depending on your bank it can take a little while to show in your statement.`,
+      text: `<b>${money(r.amount)}</b> for order <b>${order.id}</b> has been processed and sent to your original payment method. Depending on your bank, it can take up to 5–7 working days to show in your account.`,
     },
     failed: {
       title: "We couldn’t complete your refund yet",

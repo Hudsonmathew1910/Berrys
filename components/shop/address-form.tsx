@@ -58,6 +58,7 @@ export function AddressFields({
           maxLength={100}
           autoComplete="name"
           defaultValue={initial.name}
+          suppressHydrationWarning
         />
       </label>
       <label>
@@ -71,6 +72,7 @@ export function AddressFields({
           pattern="(\+91|0)?[6-9][0-9]{9}"
           placeholder="10-digit mobile number"
           defaultValue={initial.phone.replace(/^\+91/, "")}
+          suppressHydrationWarning
         />
       </label>
       <label className="wide">
@@ -82,11 +84,18 @@ export function AddressFields({
           maxLength={200}
           autoComplete="address-line1"
           defaultValue={initial.line1}
+          suppressHydrationWarning
         />
       </label>
       <label className="wide">
         Area, landmark (optional)
-        <input name="line2" maxLength={200} autoComplete="address-line2" defaultValue={initial.line2} />
+        <input
+          name="line2"
+          maxLength={200}
+          autoComplete="address-line2"
+          defaultValue={initial.line2}
+          suppressHydrationWarning
+        />
       </label>
       <label>
         City
@@ -97,11 +106,18 @@ export function AddressFields({
           maxLength={80}
           autoComplete="address-level2"
           defaultValue={initial.city}
+          suppressHydrationWarning
         />
       </label>
       <label>
         State
-        <select name="state" required autoComplete="address-level1" defaultValue={initial.state}>
+        <select
+          name="state"
+          required
+          autoComplete="address-level1"
+          defaultValue={initial.state}
+          suppressHydrationWarning
+        >
           <option value="" disabled>
             Choose state
           </option>
@@ -120,12 +136,18 @@ export function AddressFields({
           pattern="[1-9][0-9]{5}"
           maxLength={6}
           defaultValue={initial.pincode}
+          suppressHydrationWarning
         />
       </label>
       {showDefault && (
         <label className="check wide">
-          <input type="checkbox" name="isDefault" defaultChecked={initial.isDefault} /> Make this my default
-          address
+          <input
+            type="checkbox"
+            name="isDefault"
+            defaultChecked={initial.isDefault}
+            suppressHydrationWarning
+          />{" "}
+          Make this my default address
         </label>
       )}
     </div>

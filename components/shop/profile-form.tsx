@@ -39,6 +39,7 @@ export function ProfileForm({ initialName, initialPhone }: { initialName: string
           required
           maxLength={100}
           autoComplete="name"
+          suppressHydrationWarning
         />
       </label>
       <label>
@@ -53,11 +54,12 @@ export function ProfileForm({ initialName, initialPhone }: { initialName: string
             pattern="(\+91|0)?[6-9][0-9 -]{9,11}"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
+            suppressHydrationWarning
           />
         </div>
         <small className="muted">Used for delivery updates and pre-filled at checkout.</small>
       </label>
-      <button className="primary" disabled={busy || !changed}>
+      <button className="primary" disabled={busy || !changed} suppressHydrationWarning>
         {busy ? <Loader2 className="spin" size={15} /> : <Check size={15} />} Save details
       </button>
     </form>

@@ -67,15 +67,30 @@ export function AddressesManager({ addresses }: { addresses: SavedAddress[] }) {
                 +91 {a.phone}
               </p>
               <div className="address-actions">
-                <button className="text-link" disabled={busy} onClick={() => setEditing(a)}>
+                <button
+                  className="text-link"
+                  disabled={busy}
+                  suppressHydrationWarning
+                  onClick={() => setEditing(a)}
+                >
                   <Pencil size={13} /> Edit
                 </button>
                 {!a.isDefault && (
-                  <button className="text-link" disabled={busy} onClick={() => makeDefault(a)}>
+                  <button
+                    className="text-link"
+                    disabled={busy}
+                    suppressHydrationWarning
+                    onClick={() => makeDefault(a)}
+                  >
                     <Check size={13} /> Make default
                   </button>
                 )}
-                <button className="text-link danger" disabled={busy} onClick={() => remove(a)}>
+                <button
+                  className="text-link danger"
+                  disabled={busy}
+                  suppressHydrationWarning
+                  onClick={() => remove(a)}
+                >
                   <Trash2 size={13} /> Delete
                 </button>
               </div>
@@ -83,7 +98,11 @@ export function AddressesManager({ addresses }: { addresses: SavedAddress[] }) {
           </div>
         ))}
         {editing === null && (
-          <button className="address-card add" onClick={() => setEditing("new")}>
+          <button
+            className="address-card add"
+            suppressHydrationWarning
+            onClick={() => setEditing("new")}
+          >
             <Plus size={20} /> Add a new address
           </button>
         )}
@@ -99,11 +118,16 @@ export function AddressesManager({ addresses }: { addresses: SavedAddress[] }) {
           <AddressFields initial={editing === "new" ? emptyAddress : editing} />
           <div className="edit-actions">
             {addresses.length > 0 && (
-              <button type="button" className="outline" onClick={() => setEditing(null)}>
+              <button
+                type="button"
+                className="outline"
+                suppressHydrationWarning
+                onClick={() => setEditing(null)}
+              >
                 Cancel
               </button>
             )}
-            <button className="primary" disabled={busy}>
+            <button className="primary" disabled={busy} suppressHydrationWarning>
               {busy ? <Loader2 className="spin" size={16} /> : <Check size={16} />} Save address
             </button>
           </div>

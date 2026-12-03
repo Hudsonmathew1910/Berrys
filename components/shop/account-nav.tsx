@@ -73,7 +73,7 @@ export function AccountNav({ name, avatar }: { name: string; avatar: string }) {
           </Link>
         ))}
         <form action="/auth/signout" method="post">
-          <button type="submit">
+          <button type="submit" suppressHydrationWarning>
             <LogOut size={17} /> <span>Log out</span>
           </button>
         </form>

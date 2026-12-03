@@ -12,7 +12,7 @@ import { RefundRequestCard } from "@/components/dashboard/refund-request-card";
 import { deleteOrderAction, orderStatusAction, refundAction, shippingAction } from "../../actions";
 
 const fmt = (d: Date | null) =>
-  d ? d.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "—";
+  d ? d.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) : "—";
 
 function deleteHint(status: string, demo: boolean) {
   if (demo) return "Demo order: deleting undoes everything it changed (stock, sales, history).";
