@@ -479,9 +479,9 @@ try {
       .innerText()
       .catch(() => "");
     check(
-      "customer sees: Refund initiated → Processing → Refunded (demo = done)",
+      "customer sees: Refund initiated → Processing → Refund processed (demo = done)",
       /Refund initiated/.test(track) &&
-        /Refunded/.test(track) &&
+        /Refund processed/.test(track) &&
         (await page.locator(".refund-track.done").count()) === 1,
       track.replace(/\n+/g, " | ").slice(0, 160),
     );
