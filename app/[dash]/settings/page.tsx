@@ -199,6 +199,7 @@ export default async function SettingsPage() {
               name="on"
               title="Razorpay payments"
               checked={s.paymentMode === "razorpay"}
+              disabled={s.paymentMode === "razorpay" && !s.maintenance}
               text="Customers pay by UPI, cards, netbanking and wallets."
             />
             {s.paymentMode === "demo" && (
@@ -207,8 +208,14 @@ export default async function SettingsPage() {
                 “DEMO” and deleted automatically 1 minute later, with their stock put back.
               </p>
             )}
-            <small className="muted">Turning Razorpay off switches demo payments on automatically.</small>
-            <button className="outline">Save</button>
+            <small className="muted">
+              {s.paymentMode === "razorpay" && !s.maintenance
+                ? "Turn Maintenance mode on first before switching Razorpay off (demo payments)."
+                : "Turning Razorpay off switches demo payments on automatically."}
+            </small>
+            <button className="outline" disabled={s.paymentMode === "razorpay" && !s.maintenance}>
+              Save
+            </button>
           </ActionForm>
         </section>
 
@@ -426,6 +433,11 @@ export default async function SettingsPage() {
                 defaultValue={s.maintenanceMessage}
               />
             </label>
+            {s.maintenance && s.paymentMode === "demo" && (
+              <small className="muted">
+                Demo payments are on — turn Razorpay payments back on before switching Maintenance mode off.
+              </small>
+            )}
             <button className="primary">Save</button>
           </ActionForm>
         </section>

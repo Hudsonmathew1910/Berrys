@@ -1,6 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { getStoredValue, saveContent } from "@/lib/content";
+import { HttpError } from "@/lib/http-error";
 
 /**
  * Store settings edited in Dashboard → Settings (admins and developers).
@@ -140,6 +141,12 @@ export async function getSettings(): Promise<Settings> {
 /** Merges a partial change into the saved settings and validates the result. */
 export async function updateSettings(change: Partial<Settings>, by: string) {
   const next = settingsSchema.parse({ ...(await getSettings()), ...change });
+  if ("paymentMode" in change && next.paymentMode === "demo" && !next.maintenance) {
+    throw new HttpError(400, "Turn Maintenance mode on before switching Razorpay payments off.");
+  }
+  if ("maintenance" in change && !next.maintenance && next.paymentMode === "demo") {
+    throw new HttpError(400, "Turn Razorpay payments back on before turning Maintenance mode off.");
+  }
   await saveContent(SETTINGS_KEY, next, by);
   return next;
 }

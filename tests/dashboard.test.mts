@@ -1146,4 +1146,21 @@ await test("content and settings: defaults, save, help page override", async () 
   assert.equal((await content.getHelpPage("contact"))!.title, "Contact us");
 });
 
+await test("settings: Razorpay can only be turned off when Maintenance mode is on", async () => {
+  await assert.rejects(
+    settings.updateSettings({ paymentMode: "demo" }, "tester"),
+    /Maintenance mode/,
+  );
+  await settings.updateSettings({ maintenance: true }, "tester");
+  await settings.updateSettings({ paymentMode: "demo" }, "tester");
+  assert.equal((await settings.getSettings()).paymentMode, "demo");
+  await assert.rejects(
+    settings.updateSettings({ maintenance: false }, "tester"),
+    /Razorpay/,
+  );
+  await settings.updateSettings({ paymentMode: "razorpay" }, "tester");
+  await settings.updateSettings({ maintenance: false }, "tester");
+  assert.equal((await settings.getSettings()).maintenance, false);
+});
+
 await finish(() => db.$client.end());
