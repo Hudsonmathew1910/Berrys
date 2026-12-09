@@ -84,7 +84,13 @@ export function ProfileForm({ initialName, initialPhone }: { initialName: string
           <button
             type="button"
             className="ghost"
-            style={{ color: "var(--danger, #b91c1c)" }}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "0.45rem",
+              whiteSpace: "nowrap",
+              color: "var(--danger, #b91c1c)",
+            }}
             onClick={() => setConfirmDelete(true)}
           >
             <Trash2 size={15} /> Delete account
@@ -98,7 +104,14 @@ export function ProfileForm({ initialName, initialPhone }: { initialName: string
               <button
                 type="button"
                 className="primary"
-                style={{ background: "var(--danger, #b91c1c)", borderColor: "var(--danger, #b91c1c)" }}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.45rem",
+                  whiteSpace: "nowrap",
+                  background: "var(--danger, #b91c1c)",
+                  borderColor: "var(--danger, #b91c1c)",
+                }}
                 disabled={deleting}
                 onClick={deleteAccount}
               >
